@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MDA: Arte y Diseño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ff7eb3; /* pink */
+      --bg2: #7afcff; /* aqua */
+      --accent: #ffd166; /* yellow */
+      --dark: #0f1724;
+      --card: rgba(255,255,255,0.9);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,Arial,sans-serif;color:var(--dark)}
+    body{
+      background:linear-gradient(120deg,var(--bg1),var(--bg2));
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding-bottom:60px;
+    }
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg,rgba(255,255,255,0.15),rgba(255,255,255,0.08));backdrop-filter:blur(4px);position:sticky;top:0;z-index:50}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(45deg,#fff5,#ffd1);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--dark);box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+    nav a{margin-left:14px;text-decoration:none;font-weight:700;color:var(--dark)}
+
+    .hero{padding:56px 8%;display:flex;gap:24px;align-items:center}
+    .hero-left{flex:1}
+    .eyebrow{font-weight:900;font-size:14px;color:var(--dark);opacity:0.9}
+    h1{font-size:44px;margin:8px 0 6px;line-height:1.02}
+    p.lead{margin:0 0 18px;max-width:640px}
+    .cta{display:inline-block;padding:10px 16px;border-radius:14px;background:var(--dark);color:white;font-weight:700;text-decoration:none;margin-right:10px}
+    .secondary{display:inline-block;padding:10px 16px;border-radius:14px;background:transparent;border:2px dashed rgba(15,23,36,0.12);font-weight:700}
+
+    .hero-right{flex:1;min-height:280px;display:grid;place-items:center}
+    .mockup{width:100%;max-width:420px;border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.85));box-shadow: 0 12px 30px rgba(0,0,0,0.12)}
+    .mockup canvas{width:100%;height:220px;border-radius:12px;display:block}
+
+    section{padding:40px 8%}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+    .card h3{margin:6px 0 10px}
+
+    /* Gallery */
+    #galleryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+    .thumb{position:relative;border-radius:10px;overflow:hidden}
+    .thumb img{width:100%;height:160px;object-fit:cover;display:block}
+    .thumb figcaption{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,0.45);color:white;padding:4px 8px;border-radius:8px;font-size:12px}
+
+    /* Comments */
+    .comment{padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9));box-shadow:0 6px 12px rgba(0,0,0,0.06)}
+    .comment .meta{font-weight:700;margin-bottom:6px}
+    .stars{color:#ffb703}
+
+    footer{padding:18px 8%;text-align:center;color:rgba(15,23,36,0.8)}
+
+    /* Responsive nav */
+    .mobile-menu{display:none}
+    @media (max-width:900px){
+      .hero{flex-direction:column;padding:28px}
+      nav{display:none}
+      .mobile-menu{display:block}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">MDA</div>
+      <div>
+        <div style="font-weight:900">MDA: Arte & Diseño</div>
+        <div style="font-size:12px;opacity:0.8">Animaciones • Logos • Planos • Vivero</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="mobile-menu">☰</div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">MDA • Arte y Diseño</div>
+        <h1>Creatividad en movimiento y en la tierra — <span style="font-family: 'Gloria Hallelujah', cursive;">color</span> que impacta</h1>
+        <p class="lead">Hacemos animaciones, logos y planos arquitectónicos con un enfoque artístico. También cuidamos de un vivero propio con plantines listos para tu proyecto verde. Subí tus trabajos y recibí opiniones — todo desde esta página.</p>
+        <a class="cta" href="#servicios">Ver servicios</a>
+        <a class="secondary" href="#galeria">Ir a la galería</a>
+      </div>
+      <div class="hero-right">
+        <figure class="mockup">
+          <canvas id="heroCanvas" width="800" height="400" aria-hidden="true"></canvas>
+          <figcaption style="font-size:12px;opacity:0.7;margin-top:8px">Demo generada en navegador — estilo Art Attack</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Animaciones</h3>
+          <p>Desde animaciones cortas para redes hasta animaciones conceptuales para presentaciones.</p>
+        </article>
+        <article class="card">
+          <h3>Diseño de Logos</h3>
+          <p>Logos con identidad fuerte, trazos artesanales y versiones digitales para todos los usos.</p>
+        </article>
+        <article class="card">
+          <h3>Planos Arquitectónicos</h3>
+          <p>Planos limpios y profesionales listos para impresión y presentación, con dibujos técnicos y renders básicos.</p>
+        </article>
+        <article class="card">
+          <h3>Vivero</h3>
+          <p>Plantines, diseño de jardines y asesoría para proyectos verdes. Subí fotos y vendé directamente si querés.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <h2>Galería (subir contenido nuevo)</h2>
+      <p style="opacity:0.9">Subí imágenes de tus trabajos o del vivero y se guardarán en este navegador (localStorage). Para publicar en internet o que otros accedan desde otros dispositivos, necesitás hosting/back-end. </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <input id="fileInput" type="file" accept="image/*" multiple />
+        <input id="titleInput" placeholder="Título / descripción corta" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)" />
+        <button id="uploadBtn" style="padding:8px 12px;border-radius:10px;background:var(--dark);color:#fff;border:none">Subir</button>
+      </div>
+      <div id="galleryGrid"></div>
+    </section>
+
+    <section id="opiniones">
+      <h2>Opiniones de clientes</h2>
+      <p>Los comentarios se guardan en el navegador. Podés leerlos y responder en persona.</p>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <form id="commentForm" class="card" style="flex:1;min-width:280px;">
+          <h3>Dejar una opinión</h3>
+          <input id="cName" placeholder="Tu nombre" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)" />
+          <input id="cTitle" placeholder="Título breve (opcional)" style="width:100%;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)" />
+          <textarea id="cText" placeholder="Tu comentario" rows="4" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)"></textarea>
+          <label>Valoración: <select id="cRating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label>
+          <div style="margin-top:8px"><button type="submit" style="padding:8px 12px;border-radius:10px;background:var(--accent);border:none;font-weight:800">Enviar opinión</button></div>
+        </form>
+
+        <div id="commentsList" style="flex:2;min-width:260px;display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Hablemos</h3>
+          <p>Correo: <span id="emailSpan">mda.contacto@example.com</span></p>
+          <p>WhatsApp: <a href="https://wa.me/5490000000000" id="waLink">+54 9 0000 000000</a></p>
+          <p>Dirección: Oberá, Misiones (Argentina)</p>
+        </div>
+        <div class="card">
+          <h3>Enviar mensaje</h3>
+          <form id="contactForm">
+            <input id="ctName" placeholder="Tu nombre" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)" />
+            <input id="ctEmail" placeholder="Tu e-mail" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)" />
+            <textarea id="ctMsg" placeholder="Mensaje" rows="4" required style="width:100%;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)"></textarea>
+            <button type="submit" style="padding:8px 12px;border-radius:10px;background:var(--dark);color:#fff;border:none">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© MDA: Arte y Diseño — Hecho con creatividad y plantines 🌱</div>
+  </footer>
+
+  <script>
+    /* ===== Simple canvas art for hero ===== */
+    (function(){
+      const c = document.getElementById('heroCanvas');
+      const ctx = c.getContext('2d');
+      function draw(){
+        const w=c.width; const h=c.height;
+        ctx.clearRect(0,0,w,h);
+        // background splashes
+        for(let i=0;i<6;i++){
+          ctx.fillStyle = `rgba(${230+i*3},${80 + i*20},${180 - i*10},0.18)`;
+          ctx.beginPath(); ctx.ellipse(40+i*120, 80 + (i%3)*40, 80 + i*6, 40 + i*4, i/6, 0, Math.PI*2); ctx.fill();
+        }
+        // some playful strokes
+        ctx.lineWidth=14; ctx.lineCap='round';
+        ctx.strokeStyle='rgba(15,23,36,0.8)';
+        ctx.beginPath(); ctx.moveTo(60,300); ctx.quadraticCurveTo(220,60,760,300); ctx.stroke();
+        ctx.lineWidth=6; ctx.strokeStyle='rgba(255,209,102,0.8)'; ctx.beginPath(); ctx.moveTo(80,280); ctx.bezierCurveTo(260,40,540,40,740,260); ctx.stroke();
+      }
+      draw();
+      // responsive canvas size
+      function fit(){
+        const container = c.parentElement.getBoundingClientRect();
+        c.width = Math.min(1000, Math.max(600, container.width*0.98));
+        c.height = 400;
+        draw();
+      }
+      window.addEventListener('resize', fit); fit();
+    })();
+
+    /* ===== LocalStorage based gallery ===== */
+    const galleryKey = 'mda_gallery_v1';
+    const commentsKey = 'mda_comments_v1';
+
+    function loadGallery(){
+      const raw = localStorage.getItem(galleryKey);
+      return raw ? JSON.parse(raw) : [];
+    }
+    function saveGallery(arr){ localStorage.setItem(galleryKey, JSON.stringify(arr)); }
+
+    function renderGallery(){
+      const grid = document.getElementById('galleryGrid'); grid.innerHTML='';
+      const items = loadGallery();
+      items.slice().reverse().forEach((it,idx)=>{
+        const fig = document.createElement('figure'); fig.className='thumb';
+        const img = document.createElement('img'); img.src=it.data; img.alt = it.title || 'Obra de MDA';
+        const cap = document.createElement('figcaption'); cap.textContent = it.title || 'Sin título';
+        fig.appendChild(img); fig.appendChild(cap);
+        grid.appendChild(fig);
+      });
+    }
+
+    document.getElementById('uploadBtn').addEventListener('click', async ()=>{
+      const files = document.getElementById('fileInput').files;
+      const title = document.getElementById('titleInput').value.trim();
+      if(!files || files.length===0){ alert('Seleccioná al menos una imagen.'); return; }
+      const arr = loadGallery();
+      for(let f of files){
+        const data = await readFileAsDataURL(f);
+        arr.push({id:Date.now()+Math.random(),title:title, data:data});
+      }
+      saveGallery(arr);
+      document.getElementById('fileInput').value=''; document.getElementById('titleInput').value='';
+      renderGallery();
+    });
+    function readFileAsDataURL(file){
+      return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); });
+    }
+
+    /* ===== Comments ===== */
+    function loadComments(){ const raw = localStorage.getItem(commentsKey); return raw ? JSON.parse(raw) : []; }
+    function saveComments(arr){ localStorage.setItem(commentsKey, JSON.stringify(arr)); }
+    function renderComments(){
+      const container = document.getElementById('commentsList'); container.innerHTML='';
+      const arr = loadComments();
+      if(arr.length===0){ container.innerHTML='<div class="card">Todavía no hay opiniones. ¡Sé el primero!</div>'; return; }
+      arr.slice().reverse().forEach(c=>{
+        const el = document.createElement('div'); el.className='comment';
+        const meta = document.createElement('div'); meta.className='meta'; meta.textContent = c.name + (c.title ? ' — '+c.title : '');
+        const stars = document.createElement('div'); stars.className='stars'; stars.textContent = '★'.repeat(c.rating)+'☆'.repeat(5-c.rating);
+        const body = document.createElement('div'); body.textContent = c.text;
+        const time = document.createElement('div'); time.style.opacity=0.7; time.style.fontSize='12px'; time.textContent = new Date(c.at).toLocaleString();
+        el.appendChild(meta); el.appendChild(stars); el.appendChild(body); el.appendChild(time);
+        container.appendChild(el);
+      });
+    }
+
+    document.getElementById('commentForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const title = document.getElementById('cTitle').value.trim();
+      const text = document.getElementById('cText').value.trim();
+      const rating = parseInt(document.getElementById('cRating').value,10);
+      if(!name||!text){ alert('Completá tu nombre y comentario.'); return; }
+      const arr = loadComments(); arr.push({name, title, text, rating, at: Date.now()}); saveComments(arr);
+      document.getElementById('commentForm').reset(); renderComments();
+    });
+
+    /* ===== Contact form (simple mailto fallback) ===== */
+    document.getElementById('contactForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('ctName').value;
+      const email = document.getElementById('ctEmail').value;
+      const msg = document.getElementById('ctMsg').value;
+      const to = document.getElementById('emailSpan').textContent;
+      const subject = encodeURIComponent('Contacto desde sitio MDA: '+name);
+      const body = encodeURIComponent('Nombre: '+name+'\nEmail: '+email+'\n\n'+msg);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+
+    // initial render
+    renderGallery(); renderComments();
+
+    /* ===== Small helper: change contact info easily ===== */
+    // Si querés actualizar el e-mail o WhatsApp por defecto, hacelo aquí:
+    (function setContactDefaults(){
+      const email = 'mda.contacto@example.com';
+      const wa = '5490000000000'; // formato internacional (ej: 5493511234567)
+      document.getElementById('emailSpan').textContent = email;
+      document.getElementById('waLink').href = 'https://wa.me/' + wa;
+    })();
+  </script>
+</body>
+</html>
